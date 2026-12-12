@@ -1,10 +1,10 @@
 // オフラインで使うためのサービスワーカー
 // まず保存してある版を表示し、つながっていれば裏で最新版を取りに行く（次に開いたときに新しい版になる）
-const CACHE = "chizai3-v1";
+const CACHE = "chizai3-v2";
 const FILES = [
   "./", "./index.html", "./manifest.webmanifest", "./css/style.css",
-  "./js/topics.js", "./js/q-pat.js", "./js/q-des-tm.js", "./js/q-cr.js", "./js/q-other.js", "./js/summary.js",
-  "./js/j-pat-des.js", "./js/j-tm-cr.js", "./js/j-other.js", "./js/app.js",
+  "./js/topics.js", "./js/q-pat.js", "./js/q-des-tm.js", "./js/q-cr.js", "./js/q-other.js", "./js/q-more-ipr.js", "./js/q-more-cr-etc.js", "./js/summary.js",
+  "./js/j-pat-des.js", "./js/j-tm-cr.js", "./js/j-other.js", "./js/j-more-ipr.js", "./js/j-more-etc.js", "./js/app.js",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png"
 ];
 
