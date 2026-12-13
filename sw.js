@@ -1,6 +1,6 @@
 // オフラインで使うためのサービスワーカー
 // まず保存してある版を表示し、つながっていれば裏で最新版を取りに行く（次に開いたときに新しい版になる）
-const CACHE = "chizai3-v4";
+const CACHE = "chizai3-v5";
 const FILES = [
   "./css/theme.css", "./css/wide.css", "./js/keys.js", "./img/band.svg", "./img/mark.svg", "./img/seal.svg", "./img/wm-dark.svg", "./img/wm.svg", "./fonts/cormorant-garamond-latin-600-normal.woff2", "./fonts/cormorant-garamond-latin-700-normal.woff2",
   "./", "./index.html", "./manifest.webmanifest", "./css/style.css",

@@ -5,6 +5,8 @@
 
 button,a,summary,select{cursor:pointer}
 button:disabled{cursor:default}
+.chip{white-space:nowrap}
+.row.chips .chip{padding-left:8px;padding-right:8px}
 :focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 70%,transparent);outline-offset:2px}
 
 @media (hover:hover) and (pointer:fine){
