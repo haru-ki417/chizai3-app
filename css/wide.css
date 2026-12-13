@@ -1,0 +1,57 @@
+/* スマホ・タブレット・パソコンのどれでも使えるようにする（theme.css の後に読む）
+   ・〜719px：スマホ。今までどおり1列
+   ・720px〜：タブレット・横向き・パソコン。画面を広く使い、ホームと範囲を2列（1200px〜は分野を3列）に並べる
+   ・マウスのある端末：ボタンに触れると色が変わる。キーボードで操作できる（js/keys.js） */
+
+button,a,summary,select{cursor:pointer}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 70%,transparent);outline-offset:2px}
+
+@media (hover:hover) and (pointer:fine){
+  .big:hover:not(:disabled){filter:brightness(1.07)}
+  .big.sec:hover:not(:disabled),.fbtn:hover,.chip:hover:not(:disabled){filter:brightness(.97)}
+  .choice:hover:not(:disabled),.trow:hover,.field:hover{border-color:var(--accent)}
+  .tab:hover:not(.on){color:var(--ink)}
+  .pal button:hover{border-color:var(--accent)}
+  .keys button:hover{filter:brightness(.95)}
+  /* 問題画面の下に、キーボードの使い方を出す */
+  #quiz::after,#mock::after{content:"キーボード：1〜9 で選ぶ ／ Enter で次へ ／ C で電卓 ／ Esc で閉じる";display:block;margin:14px 0 0;text-align:center;font-size:12px;color:var(--sub);opacity:.8}
+  #mock::after{content:"キーボード：1〜9 で選ぶ ／ ← → で前後の問題 ／ C で電卓"}
+}
+
+@media (min-width:720px){
+  .wrap{max-width:980px;padding-left:calc(28px + env(safe-area-inset-left));padding-right:calc(28px + env(safe-area-inset-right))}
+  /* 切り替えのタブは、下へ進んでも上に残る */
+  .tabs{position:sticky;top:calc(10px + env(safe-area-inset-top));z-index:6;max-width:620px;margin-left:auto;margin-right:auto}
+  /* ホーム・範囲：2列 */
+  #home:not(.hide),#topics:not(.hide){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;align-items:start}
+  #home>*,#topics>*{grid-column:1/-1}
+  #home>.card,#home>.fbox,#topics>.trow{grid-column:auto}
+  #home>.card{margin-bottom:12px}
+  #home>.card:only-child{grid-column:1/-1}
+  #topics>.trow{margin-bottom:8px}
+  /* 問題・模試・引き継ぎ：読みやすい幅で真ん中に */
+  #quiz,#mock,#mockhome,#topic,#backup,#words{max-width:760px;margin-left:auto;margin-right:auto}
+  .qtext{font-size:17.5px}
+  .choice{font-size:16px}
+  /* 公式・まとめ・用語集：カードを2段組みに */
+  #formula,#summary{columns:2;column-gap:16px}
+  #formula>*,#summary>*{break-inside:avoid}
+  #formula>.subtabs,#summary>.subtabs,#formula>:not(.card),#summary>:not(.card){column-span:all}
+  .pal{grid-template-columns:repeat(10,1fr)}
+  /* 電卓：画面の右下に浮かぶ小窓。開いたまま問題を解ける */
+  .sheet{background:transparent;pointer-events:none;justify-content:flex-end;align-items:flex-end}
+  .sheet-in{pointer-events:auto;width:340px;max-width:340px;margin:0 calc(24px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) 0;border-radius:22px;
+    box-shadow:0 0 0 1px var(--line),0 24px 50px -20px rgba(0,0,0,.45)}
+  .keys button{padding:11px 0}
+}
+@media (min-width:1200px){
+  .wrap{max-width:1180px}
+  #home:not(.hide){grid-template-columns:repeat(6,minmax(0,1fr))}
+  #home>.card{grid-column:span 3}
+  #home>.fbox{grid-column:span 2}
+  #home>.card:only-child{grid-column:1/-1}
+  #topics:not(.hide){grid-template-columns:repeat(3,minmax(0,1fr))}
+  #formula,#summary{columns:3}
+}
+@media print{.fab,.sheet,.tabs{display:none!important}.wrap{max-width:none}}
