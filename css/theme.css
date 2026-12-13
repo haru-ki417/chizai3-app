@@ -1,0 +1,116 @@
+/* 知的財産管理技能検定3級 スマホ演習 ― デザイン
+   テーマ：「証書と特許証」
+   色：証書の象牙色の紙（paper）、公文書の濃紺（navy）、箔押しの金（gold）、リボンと封蝋の深紅（crimson）
+   書体：見出しは明朝、本文は端末の日本語ゴシック、数字と欧文は Cormorant Garamond（同梱・OFL） */
+@font-face{font-family:"Cormorant Garamond";font-weight:600;font-display:swap;src:url(../fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-weight:700;font-display:swap;src:url(../fonts/cormorant-garamond-latin-700-normal.woff2) format("woff2")}
+:root{
+  --bg:#f1ece0;--card:#fffdf7;--ink:#1a2238;--sub:#646577;--line:#e3dbc8;
+  --navy:#1d2b4f;--navy2:#141f3b;--gold:#b08d43;--gold2:#e7cf8e;--crimson:#8f2133;
+  --accent:#1d2b4f;--accent-soft:#e7eaf2;--ok:#1f6b4f;--ok-soft:#e3f0e8;--ng:#a52a3d;--ng-soft:#f7e3e5;
+  --mincho:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP","Noto Serif CJK JP","Shippori Mincho",serif;
+  --roman:"Cormorant Garamond",Georgia,"Hiragino Mincho ProN","Noto Serif JP",serif;
+  --shadow:0 1px 0 rgba(60,45,10,.05),0 12px 24px -18px rgba(29,43,79,.45);
+  --wm:url(../img/wm.svg);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0e1322;--card:#161d31;--ink:#ebe6d8;--sub:#a3a3b3;--line:#2a3350;
+  --navy:#22325c;--navy2:#0b1122;--gold:#d2b067;--gold2:#ecd79f;--crimson:#d06a7a;
+  --accent:#d2b067;--accent-soft:#272f48;--ok:#7fd1ae;--ok-soft:#163027;--ng:#f08a9a;--ng-soft:#3a1d25;
+  --shadow:0 1px 0 rgba(0,0,0,.3),0 12px 24px -16px rgba(0,0,0,.8);
+  --wm:url(../img/wm-dark.svg);}}
+
+/* 象牙色の紙に ©®™℗ の透かし */
+body{background:var(--bg) var(--wm) 0 0/120px 120px;background-attachment:fixed}
+button{font-family:inherit;-webkit-tap-highlight-color:transparent}
+
+/* ---- 見出し：ホームでは証書、ほかの画面では細い帯 ---- */
+.wrap>h1{position:relative;display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:10px 14px;border-radius:6px;font-family:var(--mincho);font-size:15px;letter-spacing:.06em;color:var(--gold2);
+  background:linear-gradient(180deg,var(--navy),var(--navy2));box-shadow:inset 0 0 0 3px var(--navy),inset 0 0 0 4px rgba(231,207,142,.55),var(--shadow)}
+.wrap>h1::before{content:"";flex:none;width:24px;height:24px;background:url(../img/mark.svg) center/contain no-repeat}
+.wrap:has(#home:not(.hide))>h1{display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;text-align:left;gap:0;min-height:236px;padding:26px 24px 52px;border-radius:4px;font-size:22px;line-height:1.45;letter-spacing:.06em;color:var(--navy);
+  background:url(../img/seal.svg) right 22px top 20px/58px auto no-repeat,url(../img/band.svg) left 14px bottom 14px/calc(100% - 28px) 26px no-repeat,
+    radial-gradient(120% 90% at 50% 0%,#fffef9,#f8f1de);
+  box-shadow:inset 0 0 0 6px #f8f1de,inset 0 0 0 7.5px var(--gold),inset 0 0 0 10px #f8f1de,inset 0 0 0 11px color-mix(in srgb,var(--navy) 60%,transparent),var(--shadow)}
+.wrap:has(#home:not(.hide))>h1::before{content:"Certificate of\A Intellectual Property";white-space:pre;position:absolute;left:24px;top:26px;width:auto;height:auto;background:none;margin:0;
+  font:italic 600 15px/1.25 var(--roman);letter-spacing:.04em;color:var(--gold)}
+.wrap:has(#home:not(.hide))>h1::after{content:"特許・意匠・商標・著作権 ― 第三級";display:block;margin-top:8px;font-size:11.5px;letter-spacing:.14em;color:var(--sub)}
+@media (prefers-color-scheme:dark){
+  .wrap:has(#home:not(.hide))>h1{color:var(--gold2);background:url(../img/seal.svg) right 22px top 20px/58px auto no-repeat,url(../img/band.svg) left 14px bottom 14px/calc(100% - 28px) 26px no-repeat,radial-gradient(120% 90% at 50% 0%,#24345f,#17223f);
+    box-shadow:inset 0 0 0 6px #17223f,inset 0 0 0 7.5px var(--gold),inset 0 0 0 10px #17223f,inset 0 0 0 11px rgba(231,207,142,.35),var(--shadow)}
+  .wrap:has(#home:not(.hide))>h1::after{color:rgba(236,215,159,.7)}}
+
+/* ---- タブ：公文書の見出し。選ぶと金の下線 ---- */
+.tabs{gap:0;margin-bottom:14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--card) 70%,transparent)}
+.tab{border:none;border-radius:0;background:none;color:var(--sub);font-family:var(--mincho);font-weight:700;letter-spacing:.16em;padding:11px 0 10px;position:relative}
+.tab+.tab::before{content:"";position:absolute;left:0;top:30%;bottom:30%;border-left:1px solid var(--line)}
+.tab.on{background:none;color:var(--ink);box-shadow:inset 0 -3px 0 var(--gold)}
+@media (prefers-color-scheme:dark){.tab.on{color:var(--gold2)}}
+
+/* ---- カード：細い二重の罫で囲む ---- */
+.card,.fbox,.rev,.trow{border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
+.card{position:relative;border-radius:4px;padding:18px 16px 14px;outline:1px solid color-mix(in srgb,var(--gold) 35%,transparent);outline-offset:-6px}
+.card>p.small:first-child,#home>p.small{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 12px;font-family:var(--mincho);font-weight:700;font-size:12.5px;letter-spacing:.1em;text-align:center;color:var(--gold)}
+.card>p.small:first-child::before,.card>p.small:first-child::after,#home>p.small::before,#home>p.small::after{content:"";flex:1;max-width:60px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.card>p.small:first-child::after,#home>p.small::after{background:linear-gradient(90deg,var(--gold),transparent)}
+#home>p.small{margin:20px 2px 10px}
+
+.big-num,.score,.mtime,#cres{font-family:var(--roman);font-weight:700;font-variant-numeric:lining-nums tabular-nums}
+.big-num{font-size:38px;letter-spacing:0;line-height:1.05}
+.big-num small{font-family:var(--mincho);font-size:13px}
+.score{font-size:46px}
+.score-row>div{text-align:center}
+.bar{height:6px;border-radius:0;background:var(--accent-soft);box-shadow:0 0 0 1px var(--line)}
+.bar i{background:linear-gradient(90deg,var(--navy),var(--gold))}
+
+/* ---- ボタン ---- */
+.big{border-radius:4px;font-family:var(--mincho);letter-spacing:.06em;background:linear-gradient(180deg,#26386a,var(--navy));color:var(--gold2);box-shadow:inset 0 0 0 1px var(--navy),inset 0 0 0 2.5px rgba(231,207,142,.35),0 6px 14px -10px rgba(29,43,79,.9)}
+.big:active:not(:disabled){transform:translateY(1px)}
+.big.sec{background:var(--card);color:var(--navy);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--navy) 40%,transparent)}
+.big.cnt{white-space:nowrap;font-family:inherit;letter-spacing:0}
+.big.cnt b,.chip b{background:var(--accent-soft);color:var(--navy)}
+@media (prefers-color-scheme:dark){.big{background:linear-gradient(180deg,#2c3f73,#1d2b4f)}.big.sec{color:var(--gold2);box-shadow:inset 0 0 0 1px rgba(231,207,142,.35)}.big.cnt b,.chip b{color:var(--gold2)}}
+
+/* ---- 分野：章立て ---- */
+#home{counter-reset:ch}
+.fbox{counter-increment:ch;border-radius:4px;padding:14px 12px 10px}
+.fname{font-family:var(--mincho);font-size:16px;letter-spacing:.06em}
+.fname::before{content:"第" counter(ch) "章";display:inline-block;margin-right:8px;padding:1px 7px;border:1px solid var(--crimson);border-radius:3px;font-size:11px;letter-spacing:.1em;color:var(--crimson);vertical-align:2px}
+.fname small{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;letter-spacing:0;margin-top:3px}
+.fbtn{border-radius:4px;background:var(--accent-soft);color:var(--navy)}
+.chip{border-radius:4px}
+.trow{border-radius:4px}
+@media (prefers-color-scheme:dark){.fbtn{color:var(--gold2)}}
+
+/* ---- 問題：条文のように ---- */
+.meta{font-family:var(--mincho);letter-spacing:.06em}
+.qtext{line-height:1.85}
+.choice{border-radius:4px;border-width:1px;padding:13px 14px;box-shadow:0 1px 0 var(--line)}
+.choice.ok{box-shadow:inset 4px 0 0 var(--ok)}.choice.ng{box-shadow:inset 4px 0 0 var(--ng)}
+.choice.sel{border-color:var(--navy);background:var(--accent-soft);box-shadow:inset 4px 0 0 var(--gold)}
+.exp{border-radius:4px;border-top:2px solid;border-bottom:1px solid}
+.exp.ok{border-color:var(--ok)}.exp.ng{border-color:var(--ng)}
+.exp b.v{font-family:var(--mincho);letter-spacing:.14em}
+.mark{border-radius:3px}
+.mark.on{border-color:var(--gold);background:#f8efd6;color:#6e531a}
+@media (prefers-color-scheme:dark){.mark.on{background:#3a2f17;color:var(--gold2)}}
+
+/* ---- 模試 ---- */
+.mtime{font-size:22px;color:var(--navy)}
+@media (prefers-color-scheme:dark){.mtime{color:var(--gold2)}}
+.pal button{border-radius:3px;font-family:var(--roman);font-weight:700;font-size:15px}
+.pal button.done{background:var(--navy);color:var(--gold2);border-color:var(--navy)}
+.trend{border-bottom:1px solid var(--ink)}
+.trend i{background:var(--ng);opacity:.6;border-radius:2px 2px 0 0}.trend i.ok{background:var(--navy);opacity:.9}
+@media (prefers-color-scheme:dark){.trend i.ok{background:var(--gold)}}
+.line60{border-top:1.5px dashed var(--gold)}
+.subtabs button{border-radius:3px;font-family:var(--mincho);letter-spacing:.08em}
+.subtabs button.on{background:var(--navy);color:var(--gold2);border-color:var(--navy)}
+.qt th{font-family:var(--mincho);color:var(--navy)}
+@media (prefers-color-scheme:dark){.qt th{color:var(--gold2)}}
+
+/* 電卓（あれば） */
+.fab{background:var(--navy);color:var(--gold2);font-family:var(--mincho);letter-spacing:.1em;box-shadow:inset 0 0 0 1px rgba(231,207,142,.5),0 0 0 3px var(--bg),0 8px 18px rgba(29,43,79,.35)}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.row .big{font-size:15px;letter-spacing:.02em}
